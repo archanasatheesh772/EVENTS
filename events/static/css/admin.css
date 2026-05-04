@@ -1,0 +1,21 @@
+/* Admin area customizations */
+:root{--brand:#1f4e8a;--muted:#94a3b8;--bg:#f6f9fc}
+html,body{height:100%}
+body{background:var(--bg);font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif}
+#content-main{background:#fff;border-radius:8px;padding:18px;box-shadow:0 6px 18px rgba(11,15,25,0.04)}
+.module h2{color:var(--brand)}
+.field-box{margin-bottom:12px}
+.inline-group{background:#fbfcfe;padding:10px;border-radius:6px}
+.grp h3{color:#374151}
+.btn{background:var(--brand);color:#fff;border-radius:6px;padding:6px 10px}
+
+/* Make the sidebar sticky and visually distinct */
+#user-tools, .breadcrumbs{font-size:0.95rem}
+.app-list-module{background:transparent}
+#header{background:linear-gradient(90deg,#1f4e8a 0%,#2b6fb3 100%);box-shadow:0 2px 8px rgba(31,78,138,0.12)}
+#header h1{color:#fff}
+
+/* Responsive tweaks */
+@media (max-width:800px){
+  #content-main{padding:12px}
+}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up - College Events{% endblock %}
+{% block content %}
+<h2>Create account</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <label>Username<br><input type="text" name="username" required></label>
+  <label>Password<br><input type="password" name="password" required></label>
+  <label>Full name<br><input type="text" name="full_name"></label>
+  <label>College ID<br><input type="text" name="college_id"></label>
+  <label>Department<br><input type="text" name="department"></label>
+  <label>year</label>
+  <select name="year">
+          <option value="">--</option>
+          <option value="1">1st</option>
+          <option value="2">2nd</option>
+          <option value="3">3rd</option>
+          <option value="4">4th</option>
+        </select>
+  <label>Phone Number<br><input type="text" name="phone_number"></label>
+  <button type="submit">Sign up<a href="{% url 'index:home' %}"></a></button>
+  <button><a href="{% url 'index:home' %}">Login</a></button>
+</form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} - College Events{% endblock %}
+{% block content %}
+<article class="event-detail">
+  <h2>{{ event.title }}</h2>
+  <p class="meta">{{ event.date|date:"M d, Y H:i" }} — {{ event.location }}</p>
+  <div class="description">{{ event.description|linebreaks }}</div>
+
+  <section class="register">
+    <h3>Register for this event</h3>
+    {% if not request.user.is_authenticated %}
+      <p class="small">Already have an account? <a href="{% url 'index:home' %}?next={{ request.path }}">Login</a> or <a href="{% url 'index:signup' %}?next={{ request.path }}">Sign up</a> to register with your account.</p>
+    {% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="{% url 'eventss:register' event.pk %}">
+      {% csrf_token %}
+      <label>Full name<br><input type="text" name="full_name" required></label>
+      <label>Email<br><input type="email" name="email" required></label>
+      <label>College ID (optional)<br><input type="text" name="college_id"></label>
+      <label>Department<br><input type="text" name="department"></label>
+      <label>Year<br>
+        <select name="year">
+          <option value="">--</option>
+          <option value="1">1st</option>
+          <option value="2">2nd</option>
+          <option value="3">3rd</option>
+          <option value="4">4th</option>
+        </select>
+      </label>
+      <label>Phone Number<br><input type="text" name="phone_number"></label>
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <section class="registrations">
+    <h4>Attendees ({{ event.registrations.count }})</h4>
+    <ul>
+    {% for r in event.registrations.all %}
+      <li>{{ r.full_name }} — {{ r.email }}</li>
+    {% empty %}
+      <li>No registrations yet.</li>
+    {% endfor %}
+    </ul>
+  </section>
+</article>
+{% endblock %}

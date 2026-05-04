@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Total events: {{ total_events }}</p>
+<p>Total participants: {{ total_participants }}</p>
+<h3>Event Registrations</h3>
+<ul>
+  {% for e in per_event %}
+    <li>{{ e.title }} — {{ e.reg_count }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

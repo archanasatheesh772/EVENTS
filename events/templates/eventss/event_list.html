@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Events - College Events{% endblock %}
+{% block content %}
+<h2>Upcoming Events</h2>
+<div class="filters">
+  <form method="get">
+    <label>Category:
+      <select name="category" onchange="this.form.submit()">
+        <option value="">All</option>
+        {% for code, label in categories %}
+          <option value="{{ code }}" {% if selected == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </form>
+</div>
+{% if events %}
+  <ul class="event-list">
+  {% for event in events %}
+    <li class="event-item">
+      <h3><a href="{% url 'eventss:event_detail' event.pk %}">{{ event.title }}</a></h3>
+      <p class="meta">{{ event.date|date:"M d, Y H:i" }} — {{ event.location }}</p>
+      <p>{{ event.description|truncatewords:25 }}</p>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No events found.</p>
+{% endif %}
+{% endblock %}

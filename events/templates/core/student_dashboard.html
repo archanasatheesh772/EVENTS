@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2>My Registered Events</h2>
+<ul>
+  {% for r in my_regs %}
+    <li>{{ r.event.title }} — {{ r.status }} — {{ r.created_at|date:'M d, Y' }}</li>
+  {% empty %}
+    <li>You have no registrations yet.</li>
+  {% endfor %}
+</ul>
+
+<h3>Upcoming Events</h3>
+<ul>
+  {% for e in upcoming %}
+    <li><a href="{% url 'eventss:event_detail' e.pk %}">{{ e.title }}</a> — {{ e.date|date:'M d, Y H:i' }}</li>
+  {% empty %}
+    <li>No upcoming events.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
